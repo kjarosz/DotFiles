@@ -127,3 +127,15 @@ cmp.setup({
     ['<C-Space>'] = cmp.mapping.complete(),
   }),
 })
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'gdscript',
+  callback = function(args)
+    local project_root = vim.fs.dirname(vim.fs.find({ 'project.godot', '.git' }, { upward = true })[1]) or vim.fn.getcwd()
+    vim.lsp.start({
+      name = 'godot',
+      cmd = vim.lsp.rpc.connect('127.0.0.1', 6008),
+      root_dir = project_root,
+    })
+  end,
+})
