@@ -23,6 +23,8 @@ vim.keymap.set("n", "<leader>qt", ":tabclose<CR>", { desc = "[Q]uit [T]ab" })
 vim.keymap.set("n", "<leader>nt", ":tabnext<CR>", { desc = "[N]ext [T]ab" })
 vim.keymap.set("n", "<leader>pt", ":tabprev<CR>", { desc = "[P]revious [T]ab" })
 
+vim.keymap.set("n", "<leader>rc", ":luafile $MYVIMRC<CR>", { desc = "[R]eload [C]onfig" })
+
 local config_tab_id = -1
 vim.keymap.set("n", "<leader>ocm", 
 function()
@@ -47,7 +49,7 @@ local function is_buf_visible_in_tabpage(buf_id)
     local win_ids = vim.api.nvim_tabpage_list_wins(0)
     for __, win_id in ipairs(win_ids) do
         local win_buf = vim.api.nvim_win_get_buf(win_id)
-        
+
         if (win_buf == buf_id) then
             return true, win_id
         end
