@@ -1,6 +1,6 @@
 require'nvim-treesitter.configs'.setup {
   -- A list of parser names, or "all" (the five listed parsers should always be installed)
-  ensure_installed = { "c", "cpp", "lua", "javascript", "java", "kotlin", "go", "vim", "vimdoc", "query", "rust" },
+  ensure_installed = { "c", "cpp", "lua", "javascript", "java", "kotlin", "go", "vim", "vimdoc", "query", "rust", "latex" },
 
   -- Install parsers synchronously (only applied to `ensure_installed`)
   sync_install = true,
@@ -16,3 +16,9 @@ require'nvim-treesitter.configs'.setup {
     enable = true,
   },
 }
+
+-- Fix for tree-sitter CLI >= 0.25 (removes --no-bindings which nvim-treesitter hardcodes)
+if vim.fn.executable("tree-sitter") == 1 then
+  local ts_install = require('nvim-treesitter.install')
+  ts_install.ts_generate_args = { 'generate', '--abi', tostring(vim.treesitter.language_version) }
+end

@@ -6,6 +6,7 @@ vim.keymap.set("v", "K", ":m '>-2<CR>gv=gv", { desc = "Move select text up" })
 
 vim.keymap.set("n", "J", "mzJ`z", { desc = "[J]oin with next line" })
 
+vim.keymap.set("n", "<leader>p", "\"+p", { desc = "[P]aste from system clipboard" })
 vim.keymap.set("x", "<leader>p", "\"_dP", { desc = "[P]aste over" })
 
 vim.keymap.set("n", "<leader>y", "\"+y", { desc = "[Y]ank to system clipboard" })

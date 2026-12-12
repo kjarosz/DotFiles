@@ -66,6 +66,11 @@ require("lazy").setup({
         { "<leader>ap", "<cmd>AgenticPrompt<cr>", desc = "Send selection to Agent" },
       }
     },
+    {
+      dir = "C:/Users/boogy/AppData/Local/opam/default/share/ocp-indent/vim",
+      name = "ocp-indent",
+      ft = "ocaml",
+    },
     { import = "plugins" }
   },
   -- Configure any other settings here. See the documentation for more details.

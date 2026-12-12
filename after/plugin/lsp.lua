@@ -1,5 +1,3 @@
--- vim.lsp.set_log_level("debug")
-
 local lsp_zero = require('lsp-zero')
 
 lsp_zero.on_attach(function(client, bufnr)
@@ -22,11 +20,15 @@ lsp_zero.on_attach(function(client, bufnr)
   map("i", "<C-h>", function() vim.lsp.buf.signature_help() end, "Signature [H]elp")
 end)
 
-local local_cap = vim.lsp.protocol.make_client_capabilities()
-local_cap.textDocument.foldingRange = {
-    dynamicRegistration = false,
-    lineFoldingOnly = true
-}
+local lsp_capabilities = require('cmp_nvim_lsp').default_capabilities()
+local local_cap = vim.tbl_deep_extend("force", lsp_capabilities, {
+  textDocument = {
+    foldingRange = {
+      dynamicRegistration = false,
+      lineFoldingOnly = true
+    }
+  }
+})
 local_cap.offsetEncoding = { "utf-16" }
 
 lsp_zero.extend_lspconfig({
@@ -113,11 +115,21 @@ require('mason-lspconfig').setup({
 local cmp = require('cmp')
 local cmp_select = {behavior = cmp.SelectBehavior.Select}
 
+-- Optional: use lsp-zero defaults for nvim-cmp
+lsp_zero.extend_cmp()
+
 cmp.setup({
+  snippet = {
+    expand = function(args)
+      require('luasnip').lsp_expand(args.body)
+    end,
+  },
   sources = {
     {name = 'path'},
     {name = 'nvim_lsp'},
     {name = 'nvim_lua'},
+    {name = 'luasnip'},
+    {name = 'buffer'},
   },
   formatting = lsp_zero.cmp_format(),
   mapping = cmp.mapping.preset.insert({
