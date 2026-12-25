@@ -1,3 +1,10 @@
+-- tree-sitter CLI >= 0.25 rejects the --no-bindings flag nvim-treesitter (master) passes to
+-- `tree-sitter generate`. Set the args before setup(): sync_install builds parsers inside setup().
+if vim.fn.executable("tree-sitter") == 1 then
+  local ts_install = require('nvim-treesitter.install')
+  ts_install.ts_generate_args = { 'generate', '--abi', tostring(vim.treesitter.language_version) }
+end
+
 require'nvim-treesitter.configs'.setup {
   -- A list of parser names, or "all" (the five listed parsers should always be installed)
   ensure_installed = { "c", "cpp", "lua", "javascript", "java", "kotlin", "go", "vim", "vimdoc", "query", "rust", "latex" },
@@ -16,9 +23,3 @@ require'nvim-treesitter.configs'.setup {
     enable = true,
   },
 }
-
--- Fix for tree-sitter CLI >= 0.25 (removes --no-bindings which nvim-treesitter hardcodes)
-if vim.fn.executable("tree-sitter") == 1 then
-  local ts_install = require('nvim-treesitter.install')
-  ts_install.ts_generate_args = { 'generate', '--abi', tostring(vim.treesitter.language_version) }
-end
