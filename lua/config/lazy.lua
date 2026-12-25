@@ -70,6 +70,8 @@ require("lazy").setup({
       dir = "C:/Users/boogy/AppData/Local/opam/default/share/ocp-indent/vim",
       name = "ocp-indent",
       ft = "ocaml",
+      -- only on machines with OCaml's ocp-indent installed through opam
+      cond = function(plugin) return vim.uv.fs_stat(plugin.dir) ~= nil end,
     },
     { import = "plugins" }
   },
