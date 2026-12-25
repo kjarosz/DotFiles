@@ -112,6 +112,11 @@ require('mason-lspconfig').setup({
   }
 })
 
+-- gopls comes from the Go toolchain (go install golang.org/x/tools/gopls@latest),
+-- not Mason, so mason-lspconfig's handlers never see it.
+vim.lsp.config('gopls', { capabilities = local_cap })
+vim.lsp.enable('gopls')
+
 local cmp = require('cmp')
 local cmp_select = {behavior = cmp.SelectBehavior.Select}
 
