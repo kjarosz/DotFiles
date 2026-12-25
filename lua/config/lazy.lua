@@ -78,6 +78,8 @@ require("lazy").setup({
   install = { colorscheme = { "habamax" } },
   -- automatically check for plugin updates
   checker = { enabled = false },
+  -- no plugin needs LuaRocks; this stops lazy from bootstrapping it with hererocks
+  rocks = { enabled = false },
 })
 
 
